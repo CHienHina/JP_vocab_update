@@ -13,53 +13,29 @@
             --warning: #f39c12;
             --bg-color: #f8f9fa;
         }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
-            background-color: var(--bg-color);
-            color: #333;
-            max-width: 650px;
-            margin: 0 auto;
-            padding: 15px;
-            text-align: center;
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: var(--bg-color); color: #333; max-width: 650px; margin: 0 auto; padding: 15px; text-align: center; }
         h1 { color: var(--primary); font-size: 24px; margin-bottom: 10px; }
         
-        .settings-bar {
-            background: #fff; padding: 12px; border-radius: 8px; margin-bottom: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-size: 14px;
-            display: flex; flex-direction: column; gap: 8px; align-items: center;
-        }
+        .settings-bar { background: #fff; padding: 12px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-size: 14px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
         .settings-row { display: flex; align-items: center; gap: 5px; width: 100%; justify-content: center; flex-wrap: wrap; }
         select, input[type="text"] { padding: 6px 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; max-width: 100%; }
         
         .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 15px; gap: 5px; }
-        .nav-buttons button {
-            flex: 1; background-color: var(--accent); color: white; border: none;
-            padding: 12px 5px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s;
-        }
+        .nav-buttons button { flex: 1; background-color: var(--accent); color: white; border: none; padding: 12px 5px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s; }
         .nav-buttons button.active { background-color: var(--primary); box-shadow: inset 0 3px 5px rgba(0,0,0,0.3); }
         
-        /* 複習卡片設計 */
-        .card {
-            background: white; border-radius: 12px; padding: 25px 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 15px;
-            min-height: 180px; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; cursor: pointer; position: relative;
-        }
+        /* 複習卡片 */
+        .card { background: white; border-radius: 12px; padding: 25px 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 15px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; position: relative; }
         .card-header { position: absolute; top: 12px; width: 90%; display: flex; justify-content: space-between; align-items: center; color: #7f8c8d; font-size: 14px; }
         .star-btn { font-size: 24px; cursor: pointer; background: none; border: none; color: #ccc; transition: transform 0.1s; padding: 5px; }
         .star-btn.starred { color: var(--warning); }
         .star-btn:active { transform: scale(1.3); }
         
         .japanese-container { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 15px; width: 100%; }
-        /* 假名字體放大，作為背誦唯一依據 */
         .japanese { font-size: 40px; font-weight: bold; color: var(--danger); margin: 0; word-break: break-all; }
         
-        /* 答案區塊 (含漢字與中文) */
-        .answer-box {
-            margin-top: 20px; padding-top: 15px; border-top: 2px dashed #ecf0f1; width: 90%;
-            animation: fadeIn 0.3s ease-in-out;
-        }
+        /* 答案區塊 */
+        .answer-box { margin-top: 20px; padding-top: 15px; border-top: 2px dashed #ecf0f1; width: 90%; animation: fadeIn 0.3s ease-in-out; }
         .kanji-text { font-size: 22px; color: #34495e; font-weight: bold; margin-bottom: 8px; letter-spacing: 2px; }
         .chinese-text { font-size: 20px; color: var(--success); font-weight: bold; }
         
@@ -67,8 +43,12 @@
         .speak-btn { background-color: var(--warning); border-radius: 50%; width: 45px; height: 45px; border: none; color: white; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 20px; flex-shrink: 0; }
         
         /* 測驗區設計 */
+        .quiz-sentence-box { background: #fdfefe; border-radius: 8px; padding: 15px; width: 90%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #eaeded; }
+        .quiz-sentence { font-size: 22px; color: var(--primary); font-weight: bold; line-height: 1.5; letter-spacing: 1px; }
+        .quiz-sentence-ch { font-size: 15px; color: #7f8c8d; margin-top: 8px; }
+        
         .quiz-options { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-        .quiz-option { background-color: white; color: var(--primary); padding: 16px; font-size: 18px; border-radius: 8px; cursor: pointer; transition: 0.15s; border: 2px solid #eaeded; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .quiz-option { background-color: white; color: var(--primary); padding: 16px; font-size: 20px; border-radius: 8px; cursor: pointer; transition: 0.15s; border: 2px solid #eaeded; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
         .quiz-option:active { background-color: #e5e8e8; }
         .correct { background-color: #d4efdf !important; color: #196f3d !important; border-color: var(--success); }
         .wrong { background-color: #fadbd8 !important; color: #78281f !important; border-color: var(--danger); }
@@ -84,18 +64,18 @@
         th { background-color: #f2f4f4; color: var(--primary); font-weight: bold; }
         tr:nth-child(even) { background-color: #f9f9f9; }
         .lesson-tag { background: #e1f5fe; color: #0288d1; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
-        
         .hidden { display: none !important; }
+        .file-input-label { background: #5d6d7e; color: white; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; display: inline-block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
-    <h1>📝 日文單字隨身小幫手</h1>
+    <h1>📝 終極日文單字小幫手</h1>
     
     <div class="settings-bar">
         <div class="settings-row" id="audio-status" style="color: #27ae60; font-size: 13px; font-weight: bold;">
-            ☁️ 高音質語音系統已啟動
+            ☁️ 穩定語音系統已啟動
         </div>
         <div class="settings-row">
             <label for="lesson-filter">📖 範圍篩選：</label>
@@ -113,7 +93,7 @@
 
     <div class="nav-buttons">
         <button id="btn-review" class="active" onclick="switchMode('review')">📚 卡片複習</button>
-        <button id="btn-quiz" onclick="switchMode('quiz')">✍️ 單字測驗</button>
+        <button id="btn-quiz" onclick="switchMode('quiz')">✍️ 挖空測驗</button>
         <button id="btn-summary" onclick="switchMode('summary')">📊 總覽/收藏</button>
     </div>
 
@@ -123,13 +103,11 @@
                 <span id="rev-lesson" class="lesson-tag">第 6 課</span>
                 <button id="rev-star" class="star-btn" onclick="toggleStarCurrent(event)">★</button>
             </div>
-            
             <div class="japanese-container">
                 <div id="rev-jp" class="japanese">載入中...</div>
                 <button class="speak-btn" onclick="speakWord(currentWordObj.jp, event)">🔊</button>
             </div>
             <div id="rev-hint" style="font-size: 12px; color: #bbb; margin-top: 15px;">(點擊卡片看漢字與中文)</div>
-            
             <div id="rev-answer" class="answer-box hidden">
                 <div id="rev-kanji" class="kanji-text"></div>
                 <div id="rev-ch" class="chinese-text"></div>
@@ -144,12 +122,14 @@
 
     <div id="quiz-section" class="hidden">
         <div class="card" style="cursor: default; min-height: auto; padding-bottom: 20px;">
-            <div class="card-header" style="position: relative; top: 0; margin-bottom: 10px;">
+            <div class="card-header" style="position: relative; top: 0; margin-bottom: 15px;">
                 <span id="quiz-lesson" class="lesson-tag">第 6 課</span>
                 <button class="speak-btn" onclick="speakWord(currentWordObj.jp, event)" style="width:36px; height:36px; font-size:16px; box-shadow:none;">🔊</button>
             </div>
-            <div style="font-size: 14px; color: #7f8c8d; margin-bottom: 5px;">請問這個單字是什麼意思？</div>
-            <div id="quiz-jp" class="japanese" style="font-size: 32px; margin-bottom: 10px;">載入中...</div>
+            <div class="quiz-sentence-box">
+                <div id="quiz-sentence" class="quiz-sentence">載入中...</div>
+                <div id="quiz-sentence-ch" class="quiz-sentence-ch"></div>
+            </div>
             <div id="result-msg"></div>
         </div>
         <div class="quiz-options" id="quiz-options-container"></div>
@@ -157,22 +137,28 @@
     </div>
 
     <div id="summary-section" class="hidden">
-        
+        <div class="panel-container" style="background: #fdfefe; border-left: 4px solid var(--danger);">
+            <h2 style="color:var(--danger); border-bottom:none; margin-top:5px;">⚠️ 載入完整挖空題庫</h2>
+            <p style="font-size:13px; color:#555; margin-top:0;">請先點擊下方按鈕，覆蓋掉舊資料，將近 200 個單字的全新填空題庫才會生效喔！</p>
+            <button onclick="resetAllToDefault()" style="background:var(--danger); color:white; border:none; padding:8px 12px; border-radius:4px; font-size:13px; font-weight:bold; cursor:pointer; width:100%;">🔄 重設並載入最新挖空題庫</button>
+        </div>
+
         <div class="panel-container">
             <h2>➕ 快速新增自訂單字</h2>
             <div style="display:flex; flex-direction:column; gap:8px;">
                 <div style="display:flex; gap:5px;">
-                    <input type="text" id="add-jp" placeholder="假名 (如: くるま)" style="flex:1;">
+                    <input type="text" id="add-jp" placeholder="假名 (選項)" style="flex:1;">
                     <input type="text" id="add-kanji" placeholder="漢字 (可不填)" style="flex:1;">
                 </div>
+                <input type="text" id="add-ex" placeholder="日文例句 (用 ____ 代表挖空處)" style="flex:1; font-size: 13px;">
+                <input type="text" id="add-exch" placeholder="中文翻譯 (如: [我]是學生)" style="flex:1; font-size: 13px;">
                 <div style="display:flex; gap:5px; align-items:center;">
-                    <input type="text" id="add-ch" placeholder="中文意思" style="flex:1;">
                     <select id="add-lesson">
                         <option value="L6">第 6 課</option><option value="L7">第 7 課</option>
                         <option value="L8">第 8 課</option><option value="L9">第 9 課</option>
                         <option value="L10">第 10 課</option><option value="自訂">自訂課</option>
                     </select>
-                    <button onclick="addNewWord()" style="background:var(--success); color:white; border:none; padding:7px 15px; border-radius:5px; font-weight:bold; cursor:pointer;">新增</button>
+                    <button onclick="addNewWord()" style="background:var(--success); color:white; border:none; padding:7px 15px; border-radius:5px; font-weight:bold; cursor:pointer; flex:1;">新增單字</button>
                 </div>
             </div>
         </div>
@@ -198,28 +184,244 @@
         </div>
 
         <div class="panel-container">
-            <h2>📖 單字總覽 (全部完整單字)</h2>
+            <h2>📖 單字總覽</h2>
             <div class="table-wrapper">
                 <table id="all-words-table">
-                    <thead><tr><th>收藏</th><th>發音</th><th>課數</th><th>假名</th><th>漢字</th><th>中文</th></tr></thead>
+                    <thead><tr><th>收藏</th><th>發音</th><th>假名</th><th>漢字</th><th>中文</th></tr></thead>
                     <tbody></tbody>
                 </table>
             </div>
         </div>
-        
-        <div style="text-align: center; margin-top: 10px;">
-            <button onclick="resetAllToDefault()" style="background:var(--danger); color:white; border:none; padding:6px 12px; border-radius:4px; font-size:12px; cursor:pointer;">🔄 載入全單字題庫</button>
-        </div>
     </div>
 
     <script>
-        // === 完整無缺的 170+ 單字資料庫 ===
+        // === 內建將近 200 個單字的終極完整題庫，每一個都有專屬挖空！ ===
         const defaultVocab = [
-            { jp: "わたし", kanji: "私", ch: "我", lesson: "L6" }, { jp: "あなた", kanji: "", ch: "你；您", lesson: "L6" }, { jp: "かれ", kanji: "彼", ch: "他", lesson: "L6" }, { jp: "こちら", kanji: "", ch: "這位", lesson: "L6" }, { jp: "みなさん", kanji: "皆さん", ch: "各位；大家", lesson: "L6" }, { jp: "あのかた", kanji: "あの方", ch: "那個人；他；她", lesson: "L6" }, { jp: "どなた", kanji: "誰", ch: "哪位；誰", lesson: "L6" }, { jp: "せんせい", kanji: "先生", ch: "老師", lesson: "L6" }, { jp: "かいしゃいん", kanji: "会社員", ch: "公司職員", lesson: "L6" }, { jp: "こうむいん", kanji: "公務員", ch: "公務員", lesson: "L6" }, { jp: "だいがく", kanji: "大学", ch: "大學", lesson: "L6" }, { jp: "がくせい", kanji: "学生", ch: "學生", lesson: "L6" }, { jp: "りゅうがくせい", kanji: "留学生", ch: "留學生", lesson: "L6" }, { jp: "いちねんせい", kanji: "一年生", ch: "一年級學生；新生", lesson: "L6" }, { jp: "ねんせい", kanji: "〜年生", ch: "〜年級學生", lesson: "L6" }, { jp: "にほんご", kanji: "日本語", ch: "日文", lesson: "L6" }, { jp: "えいご", kanji: "英語", ch: "英文", lesson: "L6" }, { jp: "ご", kanji: "〜語", ch: "〜語；〜文", lesson: "L6" }, { jp: "がっか", kanji: "〜学科", ch: "〜學科；〜學系", lesson: "L6" }, { jp: "せんこう", kanji: "専攻", ch: "專攻；專門研究", lesson: "L6" }, { jp: "でんき", kanji: "電気", ch: "電器；電子；電燈", lesson: "L6" }, { jp: "きかい", kanji: "機械", ch: "機械", lesson: "L6" }, { jp: "でんきこうがく", kanji: "電気工学", ch: "電氣工學；電子工程學", lesson: "L6" }, { jp: "にほん", kanji: "日本", ch: "日本", lesson: "L6" }, { jp: "かんこく", kanji: "韓国", ch: "韓國", lesson: "L6" }, { jp: "ちゅうごく", kanji: "中国", ch: "中國", lesson: "L6" }, { jp: "たいわん", kanji: "台湾", ch: "台灣", lesson: "L6" }, { jp: "アメリカ", kanji: "", ch: "美國", lesson: "L6" }, { jp: "じん", kanji: "〜人", ch: "〜人", lesson: "L6" }, { jp: "さん", kanji: "", ch: "〜先生；〜小姐", lesson: "L6" }, { jp: "なんさい", kanji: "何歳", ch: "幾歲", lesson: "L6" }, { jp: "おいくつ", kanji: "", ch: "幾歲(禮貌形)", lesson: "L6" }, { jp: "なん", kanji: "何", ch: "何；什麼", lesson: "L6" }, { jp: "さい", kanji: "〜歳", ch: "〜歲", lesson: "L6" }, { jp: "はたち", kanji: "20歳", ch: "二十歲", lesson: "L6" }, { jp: "はい", kanji: "", ch: "是；對", lesson: "L6" }, { jp: "いいえ", kanji: "", ch: "不；不是", lesson: "L6" }, { jp: "おはようございます", kanji: "", ch: "早安", lesson: "L6" }, { jp: "こんにちは", kanji: "", ch: "你好", lesson: "L6" }, { jp: "初めまして", kanji: "初めまして", ch: "初次見面", lesson: "L6" }, { jp: "どうぞよろしく", kanji: "", ch: "請多關照", lesson: "L6" }, { jp: "お願いします", kanji: "お願いします", ch: "拜託您", lesson: "L6" }, { jp: "こちらこそ", kanji: "", ch: "彼此彼此；我才是", lesson: "L6" }, { jp: "はい、そうです", kanji: "", ch: "對，是那樣", lesson: "L6" },
-            { jp: "これ", kanji: "", ch: "這(個)", lesson: "L7" }, { jp: "それ", kanji: "", ch: "那(個)", lesson: "L7" }, { jp: "あれ", kanji: "", ch: "那(個)(遠)", lesson: "L7" }, { jp: "どれ", kanji: "", ch: "哪個", lesson: "L7" }, { jp: "この", kanji: "", ch: "這個〜", lesson: "L7" }, { jp: "その", kanji: "", ch: "那個〜", lesson: "L7" }, { jp: "あの", kanji: "", ch: "那個〜(遠)", lesson: "L7" }, { jp: "どの", kanji: "", ch: "哪個〜", lesson: "L7" }, { jp: "えんぴつ", kanji: "鉛筆", ch: "鉛筆", lesson: "L7" }, { jp: "ボールペン", kanji: "", ch: "原子筆", lesson: "L7" }, { jp: "じしょ", kanji: "辞書", ch: "辭典", lesson: "L7" }, { jp: "ノート", kanji: "", ch: "筆記本", lesson: "L7" }, { jp: "ほん", kanji: "本", ch: "書", lesson: "L7" }, { jp: "きょうかしょ", kanji: "教科書", ch: "教科書", lesson: "L7" }, { jp: "しんぶん", kanji: "新聞", ch: "報紙", lesson: "L7" }, { jp: "ざっし", kanji: "雑誌", ch: "雜誌", lesson: "L7" }, { jp: "かばん", kanji: "鞄", ch: "書包；皮包", lesson: "L7" }, { jp: "ぼうし", kanji: "帽子", ch: "帽子", lesson: "L7" }, { jp: "かさ", kanji: "傘", ch: "傘", lesson: "L7" }, { jp: "はいざら", kanji: "灰皿", ch: "煙灰缸", lesson: "L7" }, { jp: "とけい", kanji: "時計", ch: "鐘錶", lesson: "L7" }, { jp: "つくえ", kanji: "机", ch: "桌子", lesson: "L7" }, { jp: "スマートフォン", kanji: "", ch: "智慧型手機", lesson: "L7" }, { jp: "デジカメ", kanji: "", ch: "數位相機", lesson: "L7" }, { jp: "タブレット", kanji: "", ch: "平板電腦", lesson: "L7" }, { jp: "カメラ", kanji: "", ch: "照相機", lesson: "L7" }, { jp: "ラジオ", kanji: "", ch: "收音機", lesson: "L7" }, { jp: "はさみ", kanji: "鋏", ch: "剪刀", lesson: "L7" }, { jp: "かぎ", kanji: "鍵", ch: "鑰匙", lesson: "L7" }, { jp: "けいたいでんわ", kanji: "携帯電話", ch: "行動電話", lesson: "L7" }, { jp: "ライター", kanji: "", ch: "打火機", lesson: "L7" }, { jp: "じどうしゃ", kanji: "自動車", ch: "汽車", lesson: "L7" }, { jp: "めがね", kanji: "眼鏡", ch: "眼鏡", lesson: "L7" }, { jp: "ビデオカメラ", kanji: "", ch: "攝影機", lesson: "L7" }, { jp: "いいえ、ちがいます", kanji: "いいえ、違います", ch: "不，不是", lesson: "L7" }, { jp: "すみません", kanji: "", ch: "對不起", lesson: "L7" }, { jp: "どうもありがとうございます", kanji: "", ch: "謝謝", lesson: "L7" },
-            { jp: "ここ", kanji: "", ch: "這裡", lesson: "L8" }, { jp: "そこ", kanji: "", ch: "那裡", lesson: "L8" }, { jp: "あそこ", kanji: "", ch: "那裡(遠)", lesson: "L8" }, { jp: "どこ", kanji: "", ch: "哪裡", lesson: "L8" }, { jp: "こちら", kanji: "", ch: "這裡(禮貌)", lesson: "L8" }, { jp: "そちら", kanji: "", ch: "那裡(禮貌)", lesson: "L8" }, { jp: "あちら", kanji: "", ch: "那裡(禮貌遠)", lesson: "L8" }, { jp: "どちら", kanji: "", ch: "哪裡(禮貌)", lesson: "L8" }, { jp: "うりば", kanji: "売り場", ch: "賣場；專櫃", lesson: "L8" }, { jp: "ゆうびんきょく", kanji: "郵便局", ch: "郵局", lesson: "L8" }, { jp: "うけつけ", kanji: "受付", ch: "服務台", lesson: "L8" }, { jp: "かいしゃ", kanji: "会社", ch: "公司", lesson: "L8" }, { jp: "デパート", kanji: "", ch: "百貨公司", lesson: "L8" }, { jp: "えき", kanji: "駅", ch: "車站", lesson: "L8" }, { jp: "スーパー", kanji: "", ch: "超級市場", lesson: "L8" }, { jp: "がっこう", kanji: "学校", ch: "學校", lesson: "L8" }, { jp: "こうえん", kanji: "公園", ch: "公園", lesson: "L8" }, { jp: "じむしょ", kanji: "事務所", ch: "辦公室", lesson: "L8" }, { jp: "しょくどう", kanji: "食堂", ch: "餐廳", lesson: "L8" }, { jp: "きょうしつ", kanji: "教室", ch: "教室", lesson: "L8" }, { jp: "おてあらい", kanji: "お手洗い", ch: "洗手間；廁所", lesson: "L8" }, { jp: "エレベーター", kanji: "", ch: "電梯", lesson: "L8" }, { jp: "エスカレーター", kanji: "", ch: "電扶梯", lesson: "L8" }, { jp: "としょしつ", kanji: "図書室", ch: "圖書室", lesson: "L8" }, { jp: "イタリア", kanji: "", ch: "義大利", lesson: "L8" }, { jp: "たてもの", kanji: "建物", ch: "建築物", lesson: "L8" }, { jp: "シャツ", kanji: "", ch: "襯衫", lesson: "L8" }, { jp: "くつ", kanji: "靴", ch: "鞋子", lesson: "L8" }, { jp: "コンピューター", kanji: "", ch: "電腦", lesson: "L8" }, { jp: "でんわ", kanji: "電話", ch: "電話", lesson: "L8" }, { jp: "きっぷ", kanji: "切符", ch: "車票", lesson: "L8" }, { jp: "おかし", kanji: "お菓子", ch: "點心", lesson: "L8" }, { jp: "おくに", kanji: "お国", ch: "貴國；故鄉", lesson: "L8" }, { jp: "いくら", kanji: "", ch: "多少錢", lesson: "L8" }, { jp: "かい", kanji: "〜階", ch: "〜樓", lesson: "L8" }, { jp: "えん", kanji: "〜円", ch: "日圓", lesson: "L8" }, { jp: "ちょっと すみません", kanji: "", ch: "不好意思請問一下", lesson: "L8" }, { jp: "どうも", kanji: "", ch: "謝啦", lesson: "L8" }, { jp: "いらっしゃいませ", kanji: "", ch: "歡迎光臨", lesson: "L8" },
-            { jp: "おきます", kanji: "起きます", ch: "起床", lesson: "L9" }, { jp: "べんきょうします", kanji: "勉強します", ch: "用功學習", lesson: "L9" }, { jp: "けんがくします", kanji: "見学します", ch: "參觀", lesson: "L9" }, { jp: "ねます", kanji: "寝ます", ch: "睡覺", lesson: "L9" }, { jp: "はたらきます", kanji: "働きます", ch: "工作", lesson: "L9" }, { jp: "やすみます", kanji: "休みます", ch: "休息", lesson: "L9" }, { jp: "いま", kanji: "今", ch: "現在", lesson: "L9" }, { jp: "じ", kanji: "〜時", ch: "〜點", lesson: "L9" }, { jp: "ふん", kanji: "〜分", ch: "〜分", lesson: "L9" }, { jp: "はん", kanji: "半", ch: "半", lesson: "L9" }, { jp: "なんじ", kanji: "何時", ch: "幾點", lesson: "L9" }, { jp: "なんぷん", kanji: "何分", ch: "幾分", lesson: "L9" }, { jp: "ごぜん", kanji: "午前", ch: "上午", lesson: "L9" }, { jp: "ごご", kanji: "午後", ch: "下午", lesson: "L9" }, { jp: "あさ", kanji: "朝", ch: "早上", lesson: "L9" }, { jp: "ひる", kanji: "昼", ch: "中午；白天", lesson: "L9" }, { jp: "よる", kanji: "夜", ch: "晚上", lesson: "L9" }, { jp: "まいにち", kanji: "毎日", ch: "每天", lesson: "L9" }, { jp: "まいあさ", kanji: "毎朝", ch: "每天早上", lesson: "L9" }, { jp: "まいばん", kanji: "毎晩", ch: "每天晚上", lesson: "L9" }, { jp: "おととい", kanji: "一昨日", ch: "前天", lesson: "L9" }, { jp: "きのう", kanji: "昨日", ch: "昨天", lesson: "L9" }, { jp: "きょう", kanji: "今日", ch: "今天", lesson: "L9" }, { jp: "あした", kanji: "明日", ch: "明天", lesson: "L9" }, { jp: "あさって", kanji: "明後日", ch: "後天", lesson: "L9" }, { jp: "にちようび", kanji: "日曜日", ch: "星期天", lesson: "L9" }, { jp: "げつようび", kanji: "月曜日", ch: "星期一", lesson: "L9" }, { jp: "かようび", kanji: "火曜日", ch: "星期二", lesson: "L9" }, { jp: "すいようび", kanji: "水曜日", ch: "星期三", lesson: "L9" }, { jp: "もくようび", kanji: "木曜日", ch: "星期四", lesson: "L9" }, { jp: "きんようび", kanji: "金曜日", ch: "星期五", lesson: "L9" }, { jp: "どようび", kanji: "土曜日", ch: "星期六", lesson: "L9" }, { jp: "なんようび", kanji: "何曜日", ch: "星期幾", lesson: "L9" }, { jp: "こうぎ", kanji: "講義", ch: "上課", lesson: "L9" }, { jp: "けんがく", kanji: "見学", ch: "參觀學習", lesson: "L9" }, { jp: "べんきょう", kanji: "勉強", ch: "用功學習", lesson: "L9" }, { jp: "から", kanji: "", ch: "從〜", lesson: "L9" }, { jp: "まで", kanji: "", ch: "到〜", lesson: "L9" }, { jp: "そうですか", kanji: "", ch: "是嘛！", lesson: "L9" }, { jp: "たいへんですね", kanji: "大変ですね", ch: "好辛苦哦", lesson: "L9" },
-            { jp: "いきます", kanji: "行きます", ch: "去", lesson: "L10" }, { jp: "かえります", kanji: "帰ります", ch: "回家", lesson: "L10" }, { jp: "きます", kanji: "来ます", ch: "來", lesson: "L10" }, { jp: "うち", kanji: "家", ch: "家", lesson: "L10" }, { jp: "びょういん", kanji: "病院", ch: "醫院", lesson: "L10" }, { jp: "ほんや", kanji: "本屋", ch: "書店", lesson: "L10" }, { jp: "ぎんこう", kanji: "銀行", ch: "銀行", lesson: "L10" }, { jp: "どうぶつえん", kanji: "動物園", ch: "動物園", lesson: "L10" }, { jp: "こうじょう", kanji: "工場", ch: "工廠", lesson: "L10" }, { jp: "いなか", kanji: "田舎", ch: "鄉下", lesson: "L10" }, { jp: "ホテル", kanji: "", ch: "飯店", lesson: "L10" }, { jp: "レストラン", kanji: "", ch: "西餐廳", lesson: "L10" }, { jp: "バス", kanji: "", ch: "公車", lesson: "L10" }, { jp: "ひこうき", kanji: "飛行機", ch: "飛機", lesson: "L10" }, { jp: "ふね", kanji: "船", ch: "船", lesson: "L10" }, { jp: "タクシー", kanji: "", ch: "計程車", lesson: "L10" }, { jp: "でんしゃ", kanji: "電車", ch: "電車", lesson: "L10" }, { jp: "じてんしゃ", kanji: "自転車", ch: "腳踏車", lesson: "L10" }, { jp: "ともだち", kanji: "友達", ch: "朋友", lesson: "L10" }, { jp: "かぞく", kanji: "家族", ch: "家族", lesson: "L10" }, { jp: "ひと", kanji: "人", ch: "人", lesson: "L10" }, { jp: "こいびと", kanji: "恋人", ch: "情人", lesson: "L10" }, { jp: "きょうじゅ", kanji: "教授", ch: "教授", lesson: "L10" }, { jp: "ひとりで", kanji: "一人で", ch: "獨自一人", lesson: "L10" }, { jp: "せんしゅう", kanji: "先週", ch: "上星期", lesson: "L10" }, { jp: "こんしゅう", kanji: "今週", ch: "這星期", lesson: "L10" }, { jp: "らいしゅう", kanji: "来週", ch: "下星期", lesson: "L10" }, { jp: "せんげつ", kanji: "先月", ch: "上個月", lesson: "L10" }, { jp: "こんげつ", kanji: "今月", ch: "這個月", lesson: "L10" }, { jp: "らいげつ", kanji: "来月", ch: "下個月", lesson: "L10" }, { jp: "きょねん", kanji: "去年", ch: "去年", lesson: "L10" }, { jp: "ことし", kanji: "今年", ch: "今年", lesson: "L10" }, { jp: "らいねん", kanji: "来年", ch: "明年", lesson: "L10" }, { jp: "がつ", kanji: "〜月", ch: "〜月", lesson: "L10" }, { jp: "なんがつ", kanji: "何月", ch: "幾月", lesson: "L10" }, { jp: "ついたち", kanji: "1日", ch: "一號", lesson: "L10" }, { jp: "ふつか", kanji: "2日", ch: "二號；兩天", lesson: "L10" }, { jp: "みっか", kanji: "3日", ch: "三號；三天", lesson: "L10" }, { jp: "よっか", kanji: "4日", ch: "四號；四天", lesson: "L10" }, { jp: "いつか", kanji: "5日", ch: "五號；五天", lesson: "L10" }, { jp: "むいか", kanji: "6日", ch: "六號；六天", lesson: "L10" }, { jp: "なのか", kanji: "7日", ch: "七號；七天", lesson: "L10" }, { jp: "ようか", kanji: "8日", ch: "八號；八天", lesson: "L10" }, { jp: "ここのか", kanji: "9日", ch: "九號；九天", lesson: "L10" }, { jp: "とおか", kanji: "10日", ch: "十號；十天", lesson: "L10" }, { jp: "じゅうよっか", kanji: "14日", ch: "十四號", lesson: "L10" }, { jp: "はつか", kanji: "20日", ch: "二十號", lesson: "L10" }, { jp: "にじゅうよっか", kanji: "24日", ch: "二十四號", lesson: "L10" }, { jp: "にち", kanji: "〜日", ch: "〜號；〜天", lesson: "L10" }, { jp: "なんにち", kanji: "何日", ch: "幾號", lesson: "L10" }, { jp: "いつ", kanji: "何時", ch: "什麼時候", lesson: "L10" }, { jp: "たんじょうび", kanji: "誕生日", ch: "生日", lesson: "L10" }, { jp: "おひさしぶりですね", kanji: "お久しぶりですね", ch: "好久不見了", lesson: "L10" }, { jp: "おげんきですか", kanji: "お元気ですか", ch: "你好嗎", lesson: "L10" }, { jp: "おかげさまで", kanji: "", ch: "託您的福", lesson: "L10" }, { jp: "げんきです", kanji: "元気です", ch: "我很好", lesson: "L10" }
+            // ========== L6 ==========
+            { jp: "わたし", kanji: "私", ch: "我", lesson: "L6", ex: "____ は 学生です。", ex_ch: "[我] 是學生。" },
+            { jp: "あなた", kanji: "", ch: "你；您", lesson: "L6", ex: "____ は 先生ですか。", ex_ch: "[你] 是老師嗎？" },
+            { jp: "かれ", kanji: "彼", ch: "他", lesson: "L6", ex: "____ は 会社員です。", ex_ch: "[他] 是上班族。" },
+            { jp: "こちら", kanji: "", ch: "這位", lesson: "L6", ex: "____ は ミラーさんです。", ex_ch: "[這位] 是米勒先生。" },
+            { jp: "みなさん", kanji: "皆さん", ch: "各位；大家", lesson: "L6", ex: "____、おはようございます。", ex_ch: "[各位] 早安。" },
+            { jp: "あのかた", kanji: "あの方", ch: "那個人", lesson: "L6", ex: "____ は どなたですか。", ex_ch: "[那個人] 是哪位呢？" },
+            { jp: "どなた", kanji: "誰", ch: "哪位；誰", lesson: "L6", ex: "あの人は ____ ですか。", ex_ch: "那個人是 [誰] 呢？" },
+            { jp: "せんせい", kanji: "先生", ch: "老師", lesson: "L6", ex: "あの人は ____ です。", ex_ch: "那個人是 [老師] 。" },
+            { jp: "かいしゃいん", kanji: "会社員", ch: "公司職員", lesson: "L6", ex: "父は ____ です。", ex_ch: "父親是 [公司職員] 。" },
+            { jp: "こうむいん", kanji: "公務員", ch: "公務員", lesson: "L6", ex: "兄は ____ です。", ex_ch: "哥哥是 [公務員] 。" },
+            { jp: "だいがく", kanji: "大学", ch: "大學", lesson: "L6", ex: "____ で 電気工学を 勉強します。", ex_ch: "在 [大學] 學習電機工程。" },
+            { jp: "がくせい", kanji: "学生", ch: "學生", lesson: "L6", ex: "わたしは ____ です。", ex_ch: "我是 [學生] 。" },
+            { jp: "りゅうがくせい", kanji: "留学生", ch: "留學生", lesson: "L6", ex: "彼女は 台湾の ____ です。", ex_ch: "她是台灣的 [留學生] 。" },
+            { jp: "いちねんせい", kanji: "一年生", ch: "一年級生", lesson: "L6", ex: "弟は 大学の ____ です。", ex_ch: "弟弟是大學 [一年級學生] 。" },
+            { jp: "ねんせい", kanji: "〜年生", ch: "〜年級學生", lesson: "L6", ex: "私は 大学3____ です。", ex_ch: "我是大學三 [年級學生] 。" },
+            { jp: "にほんご", kanji: "日本語", ch: "日文", lesson: "L6", ex: "____ の 本を買います。", ex_ch: "買 [日文] 書。" },
+            { jp: "えいご", kanji: "英語", ch: "英文", lesson: "L6", ex: "____ が わかりますか。", ex_ch: "你懂 [英文] 嗎？" },
+            { jp: "ご", kanji: "〜語", ch: "〜語；〜文", lesson: "L6", ex: "中国____ を 話します。", ex_ch: "說中 [文] 。" },
+            { jp: "がっか", kanji: "〜学科", ch: "〜學科；系", lesson: "L6", ex: "情報____ の 学生です。", ex_ch: "我是資訊 [學系] 的學生。" },
+            { jp: "せんこう", kanji: "専攻", ch: "專攻", lesson: "L6", ex: "____ は コンピューターです。", ex_ch: "我的 [主修] 是電腦科學。" },
+            { jp: "でんき", kanji: "電気", ch: "電器；電子", lesson: "L6", ex: "____ を つけます。", ex_ch: "打開 [電燈/電源] 。" },
+            { jp: "きかい", kanji: "機械", ch: "機械", lesson: "L6", ex: "____ の 勉強を します。", ex_ch: "學習 [機械] 相關知識。" },
+            { jp: "でんきこうがく", kanji: "電気工学", ch: "電機工程", lesson: "L6", ex: "____ は 私の 専攻です。", ex_ch: "[電機工程] 是我的主修。" },
+            { jp: "にほん", kanji: "日本", ch: "日本", lesson: "L6", ex: "____ へ 行きます。", ex_ch: "去 [日本] 。" },
+            { jp: "かんこく", kanji: "韓国", ch: "韓國", lesson: "L6", ex: "____ から 来ました。", ex_ch: "從 [韓國] 來的。" },
+            { jp: "ちゅうごく", kanji: "中国", ch: "中國", lesson: "L6", ex: "____ 語を 勉強します。", ex_ch: "學習 [中國] 語。" },
+            { jp: "たいわん", kanji: "台湾", ch: "台灣", lesson: "L6", ex: "わたしは ____ 人です。", ex_ch: "我是 [台灣] 人。" },
+            { jp: "アメリカ", kanji: "", ch: "美國", lesson: "L6", ex: "マイクさんは ____ 人です。", ex_ch: "麥克先生是 [美國] 人。" },
+            { jp: "じん", kanji: "〜人", ch: "〜人", lesson: "L6", ex: "彼は フランス____ です。", ex_ch: "他是法國 [人] 。" },
+            { jp: "さん", kanji: "", ch: "〜先生；小姐", lesson: "L6", ex: "山田____ は 先生です。", ex_ch: "山田 [先生] 是老師。" },
+            { jp: "なんさい", kanji: "何歳", ch: "幾歲", lesson: "L6", ex: "妹さんは ____ ですか。", ex_ch: "妹妹 [幾歲] 呢？" },
+            { jp: "おいくつ", kanji: "", ch: "幾歲(禮貌形)", lesson: "L6", ex: "失礼ですが、____ ですか。", ex_ch: "不好意思，請問您 [貴庚] ？" },
+            { jp: "なん", kanji: "何", ch: "什麼", lesson: "L6", ex: "これは ____ ですか。", ex_ch: "這是 [什麼] ？" },
+            { jp: "さい", kanji: "〜歳", ch: "〜歲", lesson: "L6", ex: "私は 21____ です。", ex_ch: "我 21 [歲] 。" },
+            { jp: "はたち", kanji: "20歳", ch: "二十歲", lesson: "L6", ex: "弟は 今年 ____ になります。", ex_ch: "弟弟今年滿 [20歲] 。" },
+            { jp: "はい", kanji: "", ch: "是；對", lesson: "L6", ex: "____、そうです。", ex_ch: "[是] 的，沒錯。" },
+            { jp: "いいえ", kanji: "", ch: "不；不是", lesson: "L6", ex: "____、ちがいます。", ex_ch: "[不] ，不是的。" },
+            { jp: "おはようございます", kanji: "", ch: "早安", lesson: "L6", ex: "先生、____。", ex_ch: "老師，[早安] 。" },
+            { jp: "こんにちは", kanji: "", ch: "你好", lesson: "L6", ex: "みなさん、____。", ex_ch: "各位，[你好/午安] 。" },
+            { jp: "はじめまして", kanji: "初めまして", ch: "初次見面", lesson: "L6", ex: "____。サントスです。", ex_ch: "[初次見面] ，我是桑托斯。" },
+            { jp: "どうぞよろしく", kanji: "", ch: "請多關照", lesson: "L6", ex: "わたしは 太郎です。____。", ex_ch: "我是太郎，[請多指教] 。" },
+            { jp: "おねがいします", kanji: "お願いします", ch: "拜託您", lesson: "L6", ex: "どうぞ よろしく____。", ex_ch: "請多 [指教/拜託了] 。" },
+            { jp: "こちらこそ", kanji: "", ch: "彼此彼此", lesson: "L6", ex: "A：よろしく。 B：____。", ex_ch: "A：請多指教。 B：[彼此彼此] 。" },
+            { jp: "はい、そうです", kanji: "", ch: "對，是那樣", lesson: "L6", ex: "A：学生ですか。 B：____。", ex_ch: "A：是學生嗎？ B：[是的沒錯] 。" },
+
+            // ========== L7 ==========
+            { jp: "これ", kanji: "", ch: "這(個)", lesson: "L7", ex: "____ は 辞書です。", ex_ch: "[這個] 是辭典。" },
+            { jp: "それ", kanji: "", ch: "那(個)", lesson: "L7", ex: "____ は 傘ですか。", ex_ch: "[那個] 是雨傘嗎？" },
+            { jp: "あれ", kanji: "", ch: "那(個)(遠)", lesson: "L7", ex: "____ は 私の本です。", ex_ch: "[那個(遠)] 是我的書。" },
+            { jp: "どれ", kanji: "", ch: "哪個", lesson: "L7", ex: "あなたの 傘は ____ ですか。", ex_ch: "你的傘是 [哪一把] ？" },
+            { jp: "この", kanji: "", ch: "這個〜", lesson: "L7", ex: "____ 本は 私のです。", ex_ch: "[這本] 書是我的。" },
+            { jp: "その", kanji: "", ch: "那個〜", lesson: "L7", ex: "____ 鍵は 誰の ですか。", ex_ch: "[那把] 鑰匙是誰的？" },
+            { jp: "あの", kanji: "", ch: "那個〜(遠)", lesson: "L7", ex: "____ 人は 先生です。", ex_ch: "[那個] 人是老師。" },
+            { jp: "どの", kanji: "", ch: "哪個〜", lesson: "L7", ex: "____ 車が あなたの ですか。", ex_ch: "[哪台] 車是你的？" },
+            { jp: "えんぴつ", kanji: "鉛筆", ch: "鉛筆", lesson: "L7", ex: "____ で 書きます。", ex_ch: "用 [鉛筆] 寫。" },
+            { jp: "ボールペン", kanji: "", ch: "原子筆", lesson: "L7", ex: "____ で 名前を 書いてください。", ex_ch: "請用 [原子筆] 寫名字。" },
+            { jp: "じしょ", kanji: "辞書", ch: "辭典", lesson: "L7", ex: "わからない 言葉は ____ で 調べます。", ex_ch: "不懂的字用 [辭典] 查。" },
+            { jp: "ノート", kanji: "", ch: "筆記本", lesson: "L7", ex: "____ に メモを します。", ex_ch: "在 [筆記本] 記筆記。" },
+            { jp: "ほん", kanji: "本", ch: "書", lesson: "L7", ex: "机の上に ____ があります。", ex_ch: "桌上有 [書] 。" },
+            { jp: "きょうかしょ", kanji: "教科書", ch: "教科書", lesson: "L7", ex: "日本語の ____ を 見ます。", ex_ch: "看日文的 [教科書] 。" },
+            { jp: "しんぶん", kanji: "新聞", ch: "報紙", lesson: "L7", ex: "毎朝 ____ を 読みます。", ex_ch: "每天早上讀 [報紙] 。" },
+            { jp: "ざっし", kanji: "雑誌", ch: "雜誌", lesson: "L7", ex: "コンビニで ____ を 買いました。", ex_ch: "在便利商店買了 [雜誌] 。" },
+            { jp: "かばん", kanji: "鞄", ch: "書包；皮包", lesson: "L7", ex: "____ の 中に 鍵があります。", ex_ch: "[包包] 裡面有鑰匙。" },
+            { jp: "ぼうし", kanji: "帽子", ch: "帽子", lesson: "L7", ex: "____ を かぶります。", ex_ch: "戴 [帽子] 。" },
+            { jp: "かさ", kanji: "傘", ch: "傘", lesson: "L7", ex: "雨が 降っていますから、____ を 買います。", ex_ch: "因為在下雨，所以買 [傘] 。" },
+            { jp: "はいざら", kanji: "灰皿", ch: "煙灰缸", lesson: "L7", ex: "机の上に ____ が あります。", ex_ch: "桌上有 [菸灰缸] 。" },
+            { jp: "とけい", kanji: "時計", ch: "鐘錶", lesson: "L7", ex: "新しい ____ を 買いました。", ex_ch: "買了新的 [手錶] 。" },
+            { jp: "つくえ", kanji: "机", ch: "桌子", lesson: "L7", ex: "____ の 上に 辞書があります。", ex_ch: "[桌子] 上有辭典。" },
+            { jp: "スマートフォン", kanji: "", ch: "智慧型手機", lesson: "L7", ex: "____ で 写真を 撮ります。", ex_ch: "用 [智慧手機] 拍照。" },
+            { jp: "デジカメ", kanji: "", ch: "數位相機", lesson: "L7", ex: "____ は 便利です。", ex_ch: "[數位相機] 很方便。" },
+            { jp: "タブレット", kanji: "", ch: "平板電腦", lesson: "L7", ex: "____ で 映画を 見ます。", ex_ch: "用 [平板] 看電影。" },
+            { jp: "カメラ", kanji: "", ch: "照相機", lesson: "L7", ex: "あの ____ は 高いです。", ex_ch: "那台 [相機] 很貴。" },
+            { jp: "ラジオ", kanji: "", ch: "收音機", lesson: "L7", ex: "____ を 聞きます。", ex_ch: "聽 [收音機] 。" },
+            { jp: "はさみ", kanji: "鋏", ch: "剪刀", lesson: "L7", ex: "____ で 紙を 切ります。", ex_ch: "用 [剪刀] 剪紙。" },
+            { jp: "かぎ", kanji: "鍵", ch: "鑰匙", lesson: "L7", ex: "ドアの ____ を かけます。", ex_ch: "鎖上門的 [鑰匙] 。" },
+            { jp: "けいたいでんわ", kanji: "携帯電話", ch: "行動電話", lesson: "L7", ex: "____ を 忘れました。", ex_ch: "忘記帶 [手機] 了。" },
+            { jp: "ライター", kanji: "", ch: "打火機", lesson: "L7", ex: "____ は ありますか。", ex_ch: "你有 [打火機] 嗎？" },
+            { jp: "じどうしゃ", kanji: "自動車", ch: "汽車", lesson: "L7", ex: "日本の ____ は 高いです。", ex_ch: "日本的 [汽車] 很貴。" },
+            { jp: "めがね", kanji: "眼鏡", ch: "眼鏡", lesson: "L7", ex: "____ を かけます。", ex_ch: "戴 [眼鏡] 。" },
+            { jp: "ビデオカメラ", kanji: "", ch: "攝影機", lesson: "L7", ex: "____ で 録画します。", ex_ch: "用 [攝影機] 錄影。" },
+            { jp: "いいえ、ちがいます", kanji: "いいえ、違います", ch: "不，不是", lesson: "L7", ex: "A：学生ですか。 B：____。", ex_ch: "A：是學生嗎？ B：[不，不是的] 。" },
+            { jp: "すみません", kanji: "", ch: "對不起", lesson: "L7", ex: "____、これは いくらですか。", ex_ch: "[不好意思] ，請問這多少錢？" },
+            { jp: "どうもありがとうございます", kanji: "", ch: "非常謝謝", lesson: "L7", ex: "プレゼント、____。", ex_ch: "[非常謝謝] 你的禮物。" },
+
+            // ========== L8 ==========
+            { jp: "ここ", kanji: "", ch: "這裡", lesson: "L8", ex: "____ は 教室です。", ex_ch: "[這裡] 是教室。" },
+            { jp: "そこ", kanji: "", ch: "那裡", lesson: "L8", ex: "____ に 辞書が あります。", ex_ch: "[那裡] 有辭典。" },
+            { jp: "あそこ", kanji: "", ch: "那裡(遠)", lesson: "L8", ex: "____ は 銀行です。", ex_ch: "[那裡(遠處)] 是銀行。" },
+            { jp: "どこ", kanji: "", ch: "哪裡", lesson: "L8", ex: "トイレは ____ ですか。", ex_ch: "廁所在 [哪裡] 呢？" },
+            { jp: "こちら", kanji: "", ch: "這裡(禮貌)", lesson: "L8", ex: "____ は ロビーです。", ex_ch: "[這邊] 是大廳。" },
+            { jp: "そちら", kanji: "", ch: "那裡(禮貌)", lesson: "L8", ex: "____ は 事務所ですか。", ex_ch: "[那邊] 是辦公室嗎？" },
+            { jp: "あちら", kanji: "", ch: "那裡(禮貌遠)", lesson: "L8", ex: "エレベーターは ____ です。", ex_ch: "電梯在 [那邊(遠處)] 。" },
+            { jp: "どちら", kanji: "", ch: "哪裡(禮貌)", lesson: "L8", ex: "お国は ____ ですか。", ex_ch: "您的國家在 [哪裡] 呢？" },
+            { jp: "うりば", kanji: "売り場", ch: "賣場", lesson: "L8", ex: "靴の ____ は 2階です。", ex_ch: "鞋子 [賣場] 在二樓。" },
+            { jp: "ゆうびんきょく", kanji: "郵便局", ch: "郵局", lesson: "L8", ex: "____ で 切手を買います。", ex_ch: "在 [郵局] 買郵票。" },
+            { jp: "うけつけ", kanji: "受付", ch: "服務台", lesson: "L8", ex: "____ で 聞いてください。", ex_ch: "請到 [服務台] 詢問。" },
+            { jp: "かいしゃ", kanji: "会社", ch: "公司", lesson: "L8", ex: "____ へ 行きます。", ex_ch: "去 [公司] 。" },
+            { jp: "デパート", kanji: "", ch: "百貨公司", lesson: "L8", ex: "____ で 服を 買います。", ex_ch: "在 [百貨公司] 買衣服。" },
+            { jp: "えき", kanji: "駅", ch: "車站", lesson: "L8", ex: "____ の 前に 銀行があります。", ex_ch: "[車站] 前面有銀行。" },
+            { jp: "スーパー", kanji: "", ch: "超市", lesson: "L8", ex: "____ で 野菜を 買います。", ex_ch: "在 [超市] 買蔬菜。" },
+            { jp: "がっこう", kanji: "学校", ch: "學校", lesson: "L8", ex: "____ は 8時に 始まります。", ex_ch: "[學校] 8點開始上課。" },
+            { jp: "こうえん", kanji: "公園", ch: "公園", lesson: "L8", ex: "____ で 散歩します。", ex_ch: "在 [公園] 散步。" },
+            { jp: "じむしょ", kanji: "事務所", ch: "辦公室", lesson: "L8", ex: "先生は ____ に います。", ex_ch: "老師在 [辦公室] 裡。" },
+            { jp: "しょくどう", kanji: "食堂", ch: "餐廳", lesson: "L8", ex: "____ で 昼ごはんを食べます。", ex_ch: "在 [餐廳] 吃午餐。" },
+            { jp: "きょうしつ", kanji: "教室", ch: "教室", lesson: "L8", ex: "____ に 学生が います。", ex_ch: "[教室] 裡有學生。" },
+            { jp: "おてあらい", kanji: "お手洗い", ch: "洗手間", lesson: "L8", ex: "すみません、____ は どこですか。", ex_ch: "不好意思，請問 [洗手間] 在哪裡？" },
+            { jp: "エレベーター", kanji: "", ch: "電梯", lesson: "L8", ex: "____ で 5階へ 行きます。", ex_ch: "搭 [電梯] 去五樓。" },
+            { jp: "エスカレーター", kanji: "", ch: "電扶梯", lesson: "L8", ex: "____ は あちらです。", ex_ch: "[電扶梯] 在那邊。" },
+            { jp: "としょしつ", kanji: "図書室", ch: "圖書室", lesson: "L8", ex: "____ で 本を 読みます。", ex_ch: "在 [圖書室] 看書。" },
+            { jp: "イタリア", kanji: "", ch: "義大利", lesson: "L8", ex: "____ 料理が 好きです。", ex_ch: "我喜歡 [義大利] 料理。" },
+            { jp: "たてもの", kanji: "建物", ch: "建築物", lesson: "L8", ex: "古い ____ ですね。", ex_ch: "這是一棟古老的 [建築物] 呢。" },
+            { jp: "シャツ", kanji: "", ch: "襯衫", lesson: "L8", ex: "白い ____ を 着ます。", ex_ch: "穿白色的 [襯衫] 。" },
+            { jp: "くつ", kanji: "靴", ch: "鞋子", lesson: "L8", ex: "新しい ____ を はきます。", ex_ch: "穿新 [鞋子] 。" },
+            { jp: "コンピューター", kanji: "", ch: "電腦", lesson: "L8", ex: "____ を 使います。", ex_ch: "使用 [電腦] 。" },
+            { jp: "でんわ", kanji: "電話", ch: "電話", lesson: "L8", ex: "____ を かけます。", ex_ch: "打 [電話] 。" },
+            { jp: "きっぷ", kanji: "切符", ch: "車票", lesson: "L8", ex: "駅で ____ を 買います。", ex_ch: "在車站買 [車票] 。" },
+            { jp: "おかし", kanji: "お菓子", ch: "點心", lesson: "L8", ex: "____ を 食べます。", ex_ch: "吃 [點心] 。" },
+            { jp: "おくに", kanji: "お国", ch: "貴國；故鄉", lesson: "L8", ex: "____ は どちらですか。", ex_ch: "[您的國家] 在哪裡呢？" },
+            { jp: "いくら", kanji: "", ch: "多少錢", lesson: "L8", ex: "この 時計は ____ ですか。", ex_ch: "這支手錶是 [多少錢] ？" },
+            { jp: "かい", kanji: "〜階", ch: "〜樓", lesson: "L8", ex: "カメラ売り場は 何____ ですか。", ex_ch: "相機賣場在幾 [樓] ？" },
+            { jp: "えん", kanji: "〜円", ch: "日圓", lesson: "L8", ex: "これは 100____ です。", ex_ch: "這個是100 [日圓] 。" },
+            { jp: "ちょっと すみません", kanji: "", ch: "不好意思請問下", lesson: "L8", ex: "____、駅は どこですか。", ex_ch: "[不好意思請問一下] ，車站在哪？" },
+            { jp: "どうも", kanji: "", ch: "謝謝(簡略)", lesson: "L8", ex: "A：どうぞ。 B：____。", ex_ch: "A：請。 B：[謝啦] 。" },
+            { jp: "いらっしゃいませ", kanji: "", ch: "歡迎光臨", lesson: "L8", ex: "____、何名様ですか。", ex_ch: "[歡迎光臨] ，請問幾位？" },
+
+            // ========== L9 ==========
+            { jp: "おきます", kanji: "起きます", ch: "起床", lesson: "L9", ex: "毎朝 6時に ____ 。", ex_ch: "每天早上6點 [起床] 。" },
+            { jp: "べんきょうします", kanji: "勉強します", ch: "學習", lesson: "L9", ex: "図書館で 日本語を ____ 。", ex_ch: "在圖書館 [學習] 日文。" },
+            { jp: "けんがくします", kanji: "見学します", ch: "參觀", lesson: "L9", ex: "工場を ____ 。", ex_ch: "[參觀] 工廠。" },
+            { jp: "ねます", kanji: "寝ます", ch: "睡覺", lesson: "L9", ex: "夜 11時に ____ 。", ex_ch: "晚上11點 [睡覺] 。" },
+            { jp: "はたらきます", kanji: "働きます", ch: "工作", lesson: "L9", ex: "会社で ____ 。", ex_ch: "在公司 [工作] 。" },
+            { jp: "やすみます", kanji: "休みます", ch: "休息", lesson: "L9", ex: "日曜日は 会社を ____ 。", ex_ch: "星期天公司 [休息/放假] 。" },
+            { jp: "いま", kanji: "今", ch: "現在", lesson: "L9", ex: "____、何時ですか。", ex_ch: "[現在] 幾點？" },
+            { jp: "じ", kanji: "〜時", ch: "〜點", lesson: "L9", ex: "今は 3____ です。", ex_ch: "現在是三 [點] 。" },
+            { jp: "ふん", kanji: "〜分", ch: "〜分", lesson: "L9", ex: "3時 15____ です。", ex_ch: "三點十五 [分] 。" },
+            { jp: "はん", kanji: "半", ch: "半", lesson: "L9", ex: "4時 ____ に 終わります。", ex_ch: "四點 [半] 結束。" },
+            { jp: "なんじ", kanji: "何時", ch: "幾點", lesson: "L9", ex: "会議は ____ からですか。", ex_ch: "會議從 [幾點] 開始？" },
+            { jp: "なんぷん", kanji: "何分", ch: "幾分", lesson: "L9", ex: "今は 何時 ____ ですか。", ex_ch: "現在是幾點 [幾分] ？" },
+            { jp: "ごぜん", kanji: "午前", ch: "上午", lesson: "L9", ex: "会議は ____ 10時からです。", ex_ch: "會議從 [上午] 10點開始。" },
+            { jp: "ごご", kanji: "午後", ch: "下午", lesson: "L9", ex: "____ 5時に 帰ります。", ex_ch: "[下午] 5點回家。" },
+            { jp: "あさ", kanji: "朝", ch: "早上", lesson: "L9", ex: "____ 早く 起きます。", ex_ch: "[早上] 很早起床。" },
+            { jp: "ひる", kanji: "昼", ch: "中午", lesson: "L9", ex: "____ ごはんを 食べます。", ex_ch: "吃 [中午] 飯。" },
+            { jp: "よる", kanji: "夜", ch: "晚上", lesson: "L9", ex: "____ 10時に 寝ます。", ex_ch: "[晚上] 10點睡覺。" },
+            { jp: "まいにち", kanji: "毎日", ch: "每天", lesson: "L9", ex: "____ 英語を 勉強します。", ex_ch: "[每天] 讀英文。" },
+            { jp: "まいあさ", kanji: "毎朝", ch: "每天早上", lesson: "L9", ex: "____ コーヒーを 飲みます。", ex_ch: "[每天早上] 喝咖啡。" },
+            { jp: "まいばん", kanji: "毎晩", ch: "每天晚上", lesson: "L9", ex: "____ テレビを 見ます。", ex_ch: "[每天晚上] 看電視。" },
+            { jp: "おととい", kanji: "一昨日", ch: "前天", lesson: "L9", ex: "____ は 休みでした。", ex_ch: "[前天] 是假日。" },
+            { jp: "きのう", kanji: "昨日", ch: "昨天", lesson: "L9", ex: "____ デパートへ 行きました。", ex_ch: "[昨天] 去了百貨公司。" },
+            { jp: "きょう", kanji: "今日", ch: "今天", lesson: "L9", ex: "____ は いい天気です。", ex_ch: "[今天] 天氣很好。" },
+            { jp: "あした", kanji: "明日", ch: "明天", lesson: "L9", ex: "____ 学校へ 行きます。", ex_ch: "[明天] 要去學校。" },
+            { jp: "あさって", kanji: "明後日", ch: "後天", lesson: "L9", ex: "____ は テストです。", ex_ch: "[後天] 有考試。" },
+            { jp: "にちようび", kanji: "日曜日", ch: "星期天", lesson: "L9", ex: "____ は 友達と 遊びます。", ex_ch: "[星期天] 要跟朋友玩。" },
+            { jp: "げつようび", kanji: "月曜日", ch: "星期一", lesson: "L9", ex: "____ から 仕事です。", ex_ch: "從 [星期一] 開始工作。" },
+            { jp: "かようび", kanji: "火曜日", ch: "星期二", lesson: "L9", ex: "____ に 会議があります。", ex_ch: "[星期二] 有會議。" },
+            { jp: "すいようび", kanji: "水曜日", ch: "星期三", lesson: "L9", ex: "____ は 早く帰ります。", ex_ch: "[星期三] 要早點回家。" },
+            { jp: "もくようび", kanji: "木曜日", ch: "星期四", lesson: "L9", ex: "____ は 授業があります。", ex_ch: "[星期四] 有課。" },
+            { jp: "きんようび", kanji: "金曜日", ch: "星期五", lesson: "L9", ex: "____ の 夜は 映画を見ます。", ex_ch: "[星期五] 晚上看電影。" },
+            { jp: "どようび", kanji: "土曜日", ch: "星期六", lesson: "L9", ex: "____ は デパートへ行きます。", ex_ch: "[星期六] 去百貨公司。" },
+            { jp: "なんようび", kanji: "何曜日", ch: "星期幾", lesson: "L9", ex: "明日は ____ ですか。", ex_ch: "明天是 [星期幾] ？" },
+            { jp: "こうぎ", kanji: "講義", ch: "上課；講義", lesson: "L9", ex: "大学の ____ を 聞きます。", ex_ch: "聽大學的 [講課] 。" },
+            { jp: "けんがく", kanji: "見学", ch: "參觀學習", lesson: "L9", ex: "工場の ____ に 行きます。", ex_ch: "去工廠 [參觀學習] 。" },
+            { jp: "べんきょう", kanji: "勉強", ch: "學習(名詞)", lesson: "L9", ex: "日本語の ____ は 楽しいです。", ex_ch: "日文的 [學習] 很有趣。" },
+            { jp: "から", kanji: "", ch: "從〜", lesson: "L9", ex: "会議は 9時 ____ です。", ex_ch: "會議 [從] 9點開始。" },
+            { jp: "まで", kanji: "", ch: "到〜", lesson: "L9", ex: "仕事は 5時 ____ です。", ex_ch: "工作 [到] 5點結束。" },
+            { jp: "そうですか", kanji: "", ch: "是嘛！", lesson: "L9", ex: "A：明日は休みです。 B：____。", ex_ch: "A：明天放假。 B：[是嘛！] 。" },
+            { jp: "たいへんですね", kanji: "大変ですね", ch: "好辛苦哦", lesson: "L9", ex: "毎日残業ですか。____。", ex_ch: "每天加班嗎？ [真辛苦呢] 。" },
+
+            // ========== L10 ==========
+            { jp: "いきます", kanji: "行きます", ch: "去", lesson: "L10", ex: "明日 病院へ ____ 。", ex_ch: "明天要 [去] 醫院。" },
+            { jp: "かえります", kanji: "帰ります", ch: "回家", lesson: "L10", ex: "午後 5時に うちへ ____ 。", ex_ch: "下午5點 [回家] 。" },
+            { jp: "きます", kanji: "来ます", ch: "來", lesson: "L10", ex: "バスで 駅へ ____ 。", ex_ch: "搭公車 [來] 車站。" },
+            { jp: "うち", kanji: "家", ch: "家", lesson: "L10", ex: "____ へ 帰ります。", ex_ch: "回 [家] 。" },
+            { jp: "びょういん", kanji: "病院", ch: "醫院", lesson: "L10", ex: "風邪ですから、____ へ 行きます。", ex_ch: "因為感冒了，所以去 [醫院] 。" },
+            { jp: "ほんや", kanji: "本屋", ch: "書店", lesson: "L10", ex: "____ で 本を 買います。", ex_ch: "在 [書店] 買書。" },
+            { jp: "ぎんこう", kanji: "銀行", ch: "銀行", lesson: "L10", ex: "____ で お金を 下ろします。", ex_ch: "在 [銀行] 領錢。" },
+            { jp: "どうぶつえん", kanji: "動物園", ch: "動物園", lesson: "L10", ex: "休みに ____ へ 行きます。", ex_ch: "放假去 [動物園] 。" },
+            { jp: "こうじょう", kanji: "工場", ch: "工廠", lesson: "L10", ex: "____ で 働きます。", ex_ch: "在 [工廠] 工作。" },
+            { jp: "いなか", kanji: "田舎", ch: "鄉下", lesson: "L10", ex: "夏休みは ____ へ 帰ります。", ex_ch: "暑假回 [鄉下] 。" },
+            { jp: "ホテル", kanji: "", ch: "飯店", lesson: "L10", ex: "____ に 泊まります。", ex_ch: "住在 [飯店] 。" },
+            { jp: "レストラン", kanji: "", ch: "西餐廳", lesson: "L10", ex: "____ で 晩ごはんを 食べます。", ex_ch: "在 [西餐廳] 吃晚餐。" },
+            { jp: "バス", kanji: "", ch: "公車", lesson: "L10", ex: "____ で 学校へ 行きます。", ex_ch: "搭 [公車] 去學校。" },
+            { jp: "ひこうき", kanji: "飛行機", ch: "飛機", lesson: "L10", ex: "____ で 台湾へ 帰ります。", ex_ch: "搭 [飛機] 回台灣。" },
+            { jp: "ふね", kanji: "船", ch: "船", lesson: "L10", ex: "____ で 旅行します。", ex_ch: "搭 [船] 旅行。" },
+            { jp: "タクシー", kanji: "", ch: "計程車", lesson: "L10", ex: "____ で 帰ります。", ex_ch: "搭 [計程車] 回家。" },
+            { jp: "でんしゃ", kanji: "電車", ch: "電車", lesson: "L10", ex: "____ に 乗ります。", ex_ch: "搭 [電車] 。" },
+            { jp: "じてんしゃ", kanji: "自転車", ch: "腳踏車", lesson: "L10", ex: "____ で 買い物に 行きます。", ex_ch: "騎 [腳踏車] 去買東西。" },
+            { jp: "ともだち", kanji: "友達", ch: "朋友", lesson: "L10", ex: "____ と 映画を見ます。", ex_ch: "和 [朋友] 看電影。" },
+            { jp: "かぞく", kanji: "家族", ch: "家族", lesson: "L10", ex: "____ は 4人です。", ex_ch: "[家人] 有4個人。" },
+            { jp: "ひと", kanji: "人", ch: "人", lesson: "L10", ex: "教室に ____ が います。", ex_ch: "教室裡有 [人] 。" },
+            { jp: "こいびと", kanji: "恋人", ch: "情人", lesson: "L10", ex: "____ と デートします。", ex_ch: "和 [戀人] 約會。" },
+            { jp: "きょうじゅ", kanji: "教授", ch: "教授", lesson: "L10", ex: "大学の ____ と 話します。", ex_ch: "跟大學的 [教授] 說話。" },
+            { jp: "ひとりで", kanji: "一人で", ch: "獨自一人", lesson: "L10", ex: "____ 旅行します。", ex_ch: "[一個人] 去旅行。" },
+            { jp: "せんしゅう", kanji: "先週", ch: "上星期", lesson: "L10", ex: "____、テストが ありました。", ex_ch: "[上週] 有考試。" },
+            { jp: "こんしゅう", kanji: "今週", ch: "這星期", lesson: "L10", ex: "____ は 忙しいです。", ex_ch: "[這週] 很忙。" },
+            { jp: "らいしゅう", kanji: "来週", ch: "下星期", lesson: "L10", ex: "____ 日本へ 行きます。", ex_ch: "[下週] 要去日本。" },
+            { jp: "せんげつ", kanji: "先月", ch: "上個月", lesson: "L10", ex: "____ は 休みが 多かったです。", ex_ch: "[上個月] 假日很多。" },
+            { jp: "こんげつ", kanji: "今月", ch: "這個月", lesson: "L10", ex: "____ の 予定は ありません。", ex_ch: "[這個月] 沒有計畫。" },
+            { jp: "らいげつ", kanji: "来月", ch: "下個月", lesson: "L10", ex: "____、新しい 車を 買います。", ex_ch: "[下個月] 要買新車。" },
+            { jp: "きょねん", kanji: "去年", ch: "去年", lesson: "L10", ex: "____、日本へ 来ました。", ex_ch: "[去年] 來到日本。" },
+            { jp: "ことし", kanji: "今年", ch: "今年", lesson: "L10", ex: "____ は 20歳になります。", ex_ch: "[今年] 要滿20歲了。" },
+            { jp: "らいねん", kanji: "来年", ch: "明年", lesson: "L10", ex: "____、大学を 卒業します。", ex_ch: "[明年] 大學畢業。" },
+            { jp: "がつ", kanji: "〜月", ch: "〜月", lesson: "L10", ex: "今は 5____ です。", ex_ch: "現在是五 [月] 。" },
+            { jp: "なんがつ", kanji: "何月", ch: "幾月", lesson: "L10", ex: "誕生日は ____ ですか。", ex_ch: "生日是 [幾月] ？" },
+            { jp: "ついたち", kanji: "1日", ch: "一號", lesson: "L10", ex: "今日は 5月 ____ です。", ex_ch: "今天是5月 [1號] 。" },
+            { jp: "ふつか", kanji: "2日", ch: "二號；兩天", lesson: "L10", ex: "休日は ____ あります。", ex_ch: "假日有 [兩天] 。" },
+            { jp: "みっか", kanji: "3日", ch: "三號；三天", lesson: "L10", ex: "____ に 出発します。", ex_ch: "[3號] 出發。" },
+            { jp: "よっか", kanji: "4日", ch: "四號；四天", lesson: "L10", ex: "旅行は ____ かかりました。", ex_ch: "旅行花了 [四天] 。" },
+            { jp: "いつか", kanji: "5日", ch: "五號；五天", lesson: "L10", ex: "____ に 会いましょう。", ex_ch: "[5號] 見面吧。" },
+            { jp: "むいか", kanji: "6日", ch: "六號；六天", lesson: "L10", ex: "今日は ____ です。", ex_ch: "今天是 [6號] 。" },
+            { jp: "なのか", kanji: "7日", ch: "七號；七天", lesson: "L10", ex: "____ に 帰ります。", ex_ch: "[7號] 回去。" },
+            { jp: "ようか", kanji: "8日", ch: "八號；八天", lesson: "L10", ex: "____ に テストが あります。", ex_ch: "[8號] 有考試。" },
+            { jp: "ここのか", kanji: "9日", ch: "九號；九天", lesson: "L10", ex: "____ まで 休みです。", ex_ch: "放假到 [9號] 。" },
+            { jp: "とおか", kanji: "10日", ch: "十號；十天", lesson: "L10", ex: "____ に 友達が 来ます。", ex_ch: "[10號] 朋友會來。" },
+            { jp: "じゅうよっか", kanji: "14日", ch: "十四號", lesson: "L10", ex: "____ は バレンタインデーです。", ex_ch: "[14號] 是情人節。" },
+            { jp: "はつか", kanji: "20日", ch: "二十號", lesson: "L10", ex: "____ に 給料を もらいます。", ex_ch: "[20號] 領薪水。" },
+            { jp: "にじゅうよっか", kanji: "24日", ch: "二十四號", lesson: "L10", ex: "クリスマスイブは ____ です。", ex_ch: "平安夜是 [24號] 。" },
+            { jp: "にち", kanji: "〜日", ch: "〜號；〜天", lesson: "L10", ex: "今日は 15____ です。", ex_ch: "今天是15 [號] 。" },
+            { jp: "なんにち", kanji: "何日", ch: "幾號", lesson: "L10", ex: "今日は ____ ですか。", ex_ch: "今天是 [幾號] ？" },
+            { jp: "いつ", kanji: "何時", ch: "什麼時候", lesson: "L10", ex: "____ 日本へ 行きますか。", ex_ch: "[什麼時候] 去日本？" },
+            { jp: "たんじょうび", kanji: "誕生日", ch: "生日", lesson: "L10", ex: "明日は 私の ____ です。", ex_ch: "明天是我的 [生日] 。" },
+            { jp: "おひさしぶりですね", kanji: "お久しぶりですね", ch: "好久不見了", lesson: "L10", ex: "田中さん、____。", ex_ch: "田中先生，[好久不見了] 。" },
+            { jp: "おげんきですか", kanji: "お元気ですか", ch: "你好嗎", lesson: "L10", ex: "最近、____。", ex_ch: "最近 [您好嗎] ？" },
+            { jp: "おかげさまで", kanji: "", ch: "託您的福", lesson: "L10", ex: "A：お元気ですか。 B：____。", ex_ch: "A：您好嗎？ B：[託您的福(很好)] 。" },
+            { jp: "げんきです", kanji: "元気です", ch: "我很好", lesson: "L10", ex: "はい、____。", ex_ch: "是的，[我很好] 。" }
         ];
 
         let vocabList = [];
@@ -263,7 +465,7 @@
 
         function handleFilterChange() { applyFilter(); }
 
-        // --- 穩定語音引擎 (有道 API) ---
+        // --- 語音系統 (有道 API) ---
         function speakWord(text, event) {
             if (event) event.stopPropagation();
             if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
@@ -303,7 +505,7 @@
             else if (mode === 'summary') renderSummary();
         }
 
-        // --- 📚 複習模式 (保留漢字隱藏功能) ---
+        // --- 📚 複習模式 ---
         function showWord(index) {
             const progressDiv = document.getElementById('progress');
             const ansBox = document.getElementById('rev-answer');
@@ -320,11 +522,7 @@
             }
             
             currentWordObj = filteredList[index];
-            
-            // 正面只顯示假名
             document.getElementById('rev-jp').innerText = currentWordObj.jp;
-            
-            // 準備背面資料 (預設隱藏)
             document.getElementById('rev-kanji').innerText = currentWordObj.kanji ? `漢字：${currentWordObj.kanji}` : "無漢字";
             document.getElementById('rev-ch').innerText = `中文：${currentWordObj.ch}`;
             ansBox.classList.add('hidden');
@@ -366,25 +564,35 @@
             showWord(currentIndex);
         }
 
-        // --- ✍️ 測驗模式 (還原經典找中文選項) ---
+        // --- ✍️ 測驗模式 (挖空測驗邏輯) ---
         function generateQuiz() {
             document.getElementById('result-msg').innerText = "";
             if (filteredList.length === 0) {
-                document.getElementById('quiz-jp').innerText = "無題目";
-                document.getElementById('quiz-options-container').innerHTML = "請先到上方更改篩選範圍";
+                document.getElementById('quiz-sentence').innerText = "無題目";
+                document.getElementById('quiz-sentence-ch').innerText = "請先到上方更改篩選範圍";
+                document.getElementById('quiz-options-container').innerHTML = "";
                 return;
             }
             const targetIndex = Math.floor(Math.random() * filteredList.length);
             currentWordObj = filteredList[targetIndex];
             
             document.getElementById('quiz-lesson').innerText = currentWordObj.lesson.replace('L', '第 ') + ' 課';
-            document.getElementById('quiz-jp').innerText = currentWordObj.jp;
 
-            // 產生 4 個「中文意思」選項
+            let sentenceText = currentWordObj.ex;
+            let sentenceChText = currentWordObj.ex_ch;
+            
+            if (sentenceText) {
+                document.getElementById('quiz-sentence').innerText = sentenceText;
+                document.getElementById('quiz-sentence-ch').innerText = sentenceChText;
+            } else {
+                document.getElementById('quiz-sentence').innerText = `請問中文「${currentWordObj.ch}」的日文是？`;
+                document.getElementById('quiz-sentence-ch').innerText = "(請選出對應的假名)";
+            }
+
             let options = [currentWordObj];
             while (options.length < 4 && vocabList.length >= 4) {
                 let randomWord = vocabList[Math.floor(Math.random() * vocabList.length)];
-                if (!options.find(o => o.ch === randomWord.ch)) options.push(randomWord);
+                if (!options.find(o => o.jp === randomWord.jp)) options.push(randomWord);
             }
             options.sort(() => Math.random() - 0.5);
 
@@ -393,7 +601,7 @@
             options.forEach(opt => {
                 const btn = document.createElement('div');
                 btn.className = 'quiz-option';
-                btn.innerText = opt.ch; // 放中文意思
+                btn.innerText = opt.jp; 
                 btn.onclick = () => checkAnswer(btn, opt.jp === currentWordObj.jp);
                 container.appendChild(btn);
             });
@@ -405,19 +613,19 @@
             if (!quizStats[key]) quizStats[key] = { attempts: 0, errors: 0, wordData: currentWordObj };
             quizStats[key].attempts++;
 
-            let kanjiStr = currentWordObj.kanji ? ` (${currentWordObj.kanji})` : "";
+            let kanjiStr = currentWordObj.kanji ? ` | 漢字: ${currentWordObj.kanji}` : "";
             
             if (isCorrect) {
                 btnElement.classList.add('correct');
-                document.getElementById('result-msg').innerHTML = `<span style="color:var(--success);font-weight:bold;font-size:18px;">⭕ 答對了！</span>`;
+                document.getElementById('result-msg').innerHTML = `<span style="color:var(--success);font-weight:bold;font-size:18px;">⭕ 答對了！</span><br><span style="font-size:14px; color:#555;">中文: ${currentWordObj.ch}${kanjiStr}</span>`;
             } else {
                 quizStats[key].errors++;
                 btnElement.classList.add('wrong');
-                document.getElementById('result-msg').innerHTML = `<span style="color:var(--danger);font-weight:bold;font-size:18px;">❌ 答錯了！<br>正確答案是：「${currentWordObj.ch}」</span>`;
+                document.getElementById('result-msg').innerHTML = `<span style="color:var(--danger);font-weight:bold;font-size:18px;">❌ 答錯了！正確是：「${currentWordObj.jp}」</span><br><span style="font-size:14px; color:#555;">中文: ${currentWordObj.ch}${kanjiStr}</span>`;
                 
                 const allOpts = document.getElementsByClassName('quiz-option');
                 for (let i = 0; i < allOpts.length; i++) {
-                    if (allOpts[i].innerText === currentWordObj.ch) allOpts[i].classList.add('correct');
+                    if (allOpts[i].innerText === currentWordObj.jp) allOpts[i].classList.add('correct');
                 }
             }
             saveData();
@@ -427,17 +635,21 @@
             const jp = document.getElementById('add-jp').value.trim();
             const kanji = document.getElementById('add-kanji').value.trim();
             const ch = document.getElementById('add-ch').value.trim();
+            const ex = document.getElementById('add-ex').value.trim();
+            const ex_ch = document.getElementById('add-exch').value.trim();
             const lesson = document.getElementById('add-lesson').value;
 
             if (!jp || !ch) { alert("請至少填寫『假名』與『中文意思』！"); return; }
             
-            vocabList.push({ jp, kanji, ch, lesson });
+            vocabList.push({ jp, kanji, ch, lesson, ex, ex_ch });
             saveData();
             alert(`成功加入單字: ${jp}!`);
             
             document.getElementById('add-jp').value = '';
             document.getElementById('add-kanji').value = '';
             document.getElementById('add-ch').value = '';
+            document.getElementById('add-ex').value = '';
+            document.getElementById('add-exch').value = '';
             
             applyFilter();
             renderSummary();
@@ -453,7 +665,6 @@
                 tr.innerHTML = `
                     <td><span style="cursor:pointer; font-size:18px; color:${isStarred?'var(--warning)':'#ccc'}" onclick="toggleStarInline('${w.jp}')">${isStarred?'★':'☆'}</span></td>
                     <td style="text-align:center;"><span style="cursor:pointer;color:var(--warning);" onclick="speakWord('${w.jp}', event)">🔊</span></td>
-                    <td><span class="lesson-tag">${lesText}</span></td>
                     <td><b style="color:var(--danger);">${w.jp}</b></td>
                     <td style="color:#666;">${w.kanji||'-'}</td>
                     <td>${w.ch}</td>
@@ -543,11 +754,11 @@
         }
 
         function resetAllToDefault() {
-            if(confirm("確定要清除所有自訂單字，並載入完整的原廠單字題庫嗎？(這不會影響你的星星收藏)")) {
+            if(confirm("確定要載入最新的完整挖空題庫嗎？")) {
                 localStorage.removeItem('myCustomVocab'); 
                 initData(); 
                 renderSummary();
-                alert("已成功更新至全單字題庫！");
+                alert("已成功更新至最新完整題庫！");
             }
         }
 
