@@ -71,7 +71,7 @@
 </head>
 <body>
 
-    <h1>📝 終極日文單字小幫手 (擴充版)</h1>
+    <h1>📝 終極日文單字小幫手</h1>
     
     <div class="settings-bar">
         <div class="settings-row" id="audio-status" style="color: #27ae60; font-size: 13px; font-weight: bold;">
@@ -86,7 +86,7 @@
                 <option value="L8">第 8 課</option>
                 <option value="L9">第 9 課</option>
                 <option value="L10">第 10 課</option>
-                <option value="補充">🔥 補充單字 (新)</option>
+                <option value="補充">🔥 補充單字 (包含旅行/交通/地名)</option>
                 <option value="starred">⭐ 已收藏單字</option>
             </select>
         </div>
@@ -139,9 +139,9 @@
 
     <div id="summary-section" class="hidden">
         <div class="panel-container" style="background: #fdfefe; border-left: 4px solid var(--danger);">
-            <h2 style="color:var(--danger); border-bottom:none; margin-top:5px;">⚠️ 載入 250+ 單字題庫</h2>
-            <p style="font-size:13px; color:#555; margin-top:0;">請點擊下方按鈕，把包含「新竹、陽明交大」等 80 多個最新單字與挖空例句同步進系統中！</p>
-            <button onclick="resetAllToDefault()" style="background:var(--danger); color:white; border:none; padding:8px 12px; border-radius:4px; font-size:13px; font-weight:bold; cursor:pointer; width:100%;">🔄 重設並載入最新擴充題庫</button>
+            <h2 style="color:var(--danger); border-bottom:none; margin-top:5px;">⚠️ 載入 320+ 單字題庫</h2>
+            <p style="font-size:13px; color:#555; margin-top:0;">請點擊下方按鈕，把包含「地名、旅行、交通工具、數字」等所有遺漏單字的挖空例句同步進系統中！</p>
+            <button onclick="resetAllToDefault()" style="background:var(--danger); color:white; border:none; padding:8px 12px; border-radius:4px; font-size:13px; font-weight:bold; cursor:pointer; width:100%;">🔄 重設並載入 320+ 終極題庫</button>
         </div>
 
         <div class="panel-container">
@@ -196,7 +196,7 @@
     </div>
 
     <script>
-        // === 最終完美版 250+ 單字題庫 (原170+ 與 新增80+) ===
+        // === 最終完美版 320+ 單字題庫 (原170+ 與 所有照片補充) ===
         const defaultVocab = [
             // ========== L6 ==========
             { jp: "わたし", kanji: "私", ch: "我", lesson: "L6", ex: "____ は 学生です。", ex_ch: "[我] 是學生。" },
@@ -278,7 +278,7 @@
             { jp: "ライター", kanji: "", ch: "打火機", lesson: "L7", ex: "____ は ありますか。", ex_ch: "你有 [打火機] 嗎？" },
             { jp: "じどうしゃ", kanji: "自動車", ch: "汽車", lesson: "L7", ex: "日本の ____ は 高いです。", ex_ch: "日本的 [汽車] 很貴。" },
             { jp: "めがね", kanji: "眼鏡", ch: "眼鏡", lesson: "L7", ex: "____ を かけます。", ex_ch: "戴 [眼鏡] 。" },
-            { jp: "ビデオカメラ", kanji: "", ch: "攝影機", lesson: "L7", ex: "____ で 録画します。", ex_ch: "用 [攝影機] 錄影。" },
+            { jp: "ビデオカメラ", kanji: "", ch: "攝影機", lesson: "L7", ex: "____ で 録画します。", ex_ch: "用 [攝影機] 録影。" },
             { jp: "いいえ、ちがいます", kanji: "いいえ、違います", ch: "不，不是", lesson: "L7", ex: "A：学生ですか。 B：____。", ex_ch: "A：是學生嗎？ B：[不，不是的] 。" },
             { jp: "すみません", kanji: "", ch: "對不起", lesson: "L7", ex: "____、これは いくらですか。", ex_ch: "[不好意思] ，請問這多少錢？" },
             { jp: "どうもありがとうございます", kanji: "", ch: "非常謝謝", lesson: "L7", ex: "プレゼント、____。", ex_ch: "[非常謝謝] 你的禮物。" },
@@ -424,8 +424,80 @@
             { jp: "おかげさまで", kanji: "", ch: "託您的福", lesson: "L10", ex: "A：お元気ですか。 B：____。", ex_ch: "A：您好嗎？ B：[託您的福(很好)] 。" },
             { jp: "げんきです", kanji: "元気です", ch: "我很好", lesson: "L10", ex: "はい、____。", ex_ch: "是的，[我很好] 。" },
 
-            // ========== 🔥 補充單字 (共 80+ 字) ==========
-            { jp: "おおさか", kanji: "大阪", ch: "大阪", lesson: "補充", ex: "____ へ 行きます。", ex_ch: "去 [大阪] 。" },
+            // ========== 🔥 補充單字 (地名、旅行、交通工具、數字、生活) ==========
+            { jp: "とうきょう", kanji: "東京", ch: "東京", lesson: "補充", ex: "____ へ 行きますか。", ex_ch: "要去 [東京] 嗎？" },
+            { jp: "おおさか", kanji: "大阪", ch: "大阪", lesson: "補充", ex: "____ は 賑やかな 街です。", ex_ch: "[大阪] 是個熱鬧的城市。" },
+            { jp: "きょうと", kanji: "京都", ch: "京都", lesson: "補充", ex: "____ で お寺を 見ます。", ex_ch: "在 [京都] 看寺廟。" },
+            { jp: "かなざわ", kanji: "金沢", ch: "金澤", lesson: "補充", ex: "____ へ 旅行に 行きました。", ex_ch: "去 [金澤] 旅行了。" },
+            { jp: "ひろしま", kanji: "広島", ch: "廣島", lesson: "補充", ex: "____ の 景色は きれいです。", ex_ch: "[廣島] 的風景很漂亮。" },
+            { jp: "ふくおか", kanji: "福岡", ch: "福岡", lesson: "補充", ex: "____ で ラーメンを食べます。", ex_ch: "在 [福岡] 吃拉麵。" },
+            { jp: "おきなわ", kanji: "沖縄", ch: "沖繩", lesson: "補充", ex: "夏の ____ は 暑いです。", ex_ch: "夏天的 [沖繩] 很熱。" },
+            { jp: "さっぽろ", kanji: "札幌", ch: "札幌", lesson: "補充", ex: "冬の ____ は 寒いです。", ex_ch: "冬天的 [札幌] 很冷。" },
+            { jp: "せんだい", kanji: "仙台", ch: "仙台", lesson: "補充", ex: "____ に 友達が います。", ex_ch: "[仙台] 有朋友。" },
+            { jp: "あおもり", kanji: "青森", ch: "青森", lesson: "補充", ex: "____ の りんごは 美味しいです。", ex_ch: "[青森] 的蘋果很好吃。" },
+            { jp: "にいがた", kanji: "新潟", ch: "新潟", lesson: "補充", ex: "____ は 雪が 多いです。", ex_ch: "[新潟] 的雪很多。" },
+            { jp: "にっこう", kanji: "日光", ch: "日光", lesson: "補充", ex: "週末に ____ へ 行きました。", ex_ch: "週末去了 [日光] 。" },
+            
+            { jp: "ニューヨーク", kanji: "", ch: "紐約", lesson: "補充", ex: "____ へ 仕事で 行きます。", ex_ch: "因工作去 [紐約] 。" },
+            { jp: "ロンドン", kanji: "", ch: "倫敦", lesson: "補充", ex: "____ の 天気は どうですか。", ex_ch: "[倫敦] 的天氣如何？" },
+            { jp: "シャンハイ", kanji: "", ch: "上海", lesson: "補充", ex: "____ は 大きな 町です。", ex_ch: "[上海] 是個大城市。" },
+            { jp: "シドニー", kanji: "", ch: "雪梨", lesson: "補充", ex: "____ で コアラを 見ました。", ex_ch: "在 [雪梨] 看了無尾熊。" },
+            { jp: "ブラジル", kanji: "", ch: "巴西", lesson: "補充", ex: "____ は コーヒーが 有名です。", ex_ch: "[巴西] 的咖啡很有名。" },
+            { jp: "アメリカ", kanji: "", ch: "美國", lesson: "補充", ex: "来年 ____ へ 留学します。", ex_ch: "明年去 [美國] 留學。" },
+            { jp: "ドイツ", kanji: "", ch: "德國", lesson: "補充", ex: "____ の ビールを 飲みます。", ex_ch: "喝 [德國] 啤酒。" },
+            { jp: "フランス", kanji: "", ch: "法國", lesson: "補充", ex: "____ 料理を 食べました。", ex_ch: "吃了 [法國] 料理。" },
+            { jp: "パリ", kanji: "", ch: "巴黎", lesson: "補充", ex: "____ で 買い物を します。", ex_ch: "在 [巴黎] 買東西。" },
+            { jp: "バリとう", kanji: "バリ島", ch: "峇里島", lesson: "補充", ex: "夏休みに ____ へ 行きたいです。", ex_ch: "暑假想去 [峇里島] 。" },
+            { jp: "ハワイ", kanji: "", ch: "夏威夷", lesson: "補充", ex: "____ の 海は きれいです。", ex_ch: "[夏威夷] 的海很漂亮。" },
+            { jp: "ソウル", kanji: "", ch: "首爾", lesson: "補充", ex: "____ へ 旅行しました。", ex_ch: "去 [首爾] 旅行了。" },
+
+            // 交通工具補充
+            { jp: "ちかてつ", kanji: "地下鉄", ch: "地下鐵", lesson: "補充", ex: "毎日 ____ で 通勤します。", ex_ch: "每天搭 [地下鐵] 通勤。" },
+            { jp: "モノレール", kanji: "", ch: "單軌電車", lesson: "補充", ex: "空港まで ____ で 行きます。", ex_ch: "搭 [單軌電車] 去機場。" },
+            { jp: "ろめんでんしゃ", kanji: "路面電車", ch: "路面電車", lesson: "補充", ex: "広島で ____ に 乗りました。", ex_ch: "在廣島搭了 [路面電車] 。" },
+            { jp: "れっしゃ", kanji: "列車", ch: "列車", lesson: "補充", ex: "この ____ は 東京行きです。", ex_ch: "這班 [列車] 是開往東京的。" },
+            { jp: "きしゃ", kanji: "汽車", ch: "火車(蒸汽)", lesson: "補充", ex: "古い ____ に 乗りました。", ex_ch: "搭了老舊的 [火車] 。" },
+            { jp: "じょうききかんしゃ", kanji: "蒸気機関車", ch: "蒸汽火車", lesson: "補充", ex: "____ の 写真を 撮ります。", ex_ch: "拍 [蒸汽火車] 的照片。" },
+            { jp: "とざんてつどう", kanji: "登山鉄道", ch: "登山鐵路", lesson: "補充", ex: "____ で 山に 登ります。", ex_ch: "搭 [登山鐵路] 上山。" },
+            { jp: "ロープウェイ", kanji: "", ch: "纜車", lesson: "補充", ex: "____ から 景色を 見ます。", ex_ch: "從 [纜車] 看風景。" },
+            { jp: "とっきゅう", kanji: "特急", ch: "特快車", lesson: "補充", ex: "____ に 乗って 大阪へ 行きます。", ex_ch: "搭 [特快車] 去大阪。" },
+            { jp: "しんだいれっしゃ", kanji: "寝台列車", ch: "臥鋪列車", lesson: "補充", ex: "____ で 旅行したいです。", ex_ch: "想搭 [臥鋪列車] 旅行。" },
+            
+            // 數字 1-10
+            { jp: "いち", kanji: "一", ch: "1", lesson: "補充", ex: "____ から 十まで 数えます。", ex_ch: "從 [一] 數到十。" },
+            { jp: "に", kanji: "二", ch: "2", lesson: "補充", ex: "りんごを ____ つ 買います。", ex_ch: "買 [兩] 顆蘋果。" },
+            { jp: "さん", kanji: "三", ch: "3", lesson: "補充", ex: "____ 人で 行きます。", ex_ch: "[三] 個人去。" },
+            { jp: "よん", kanji: "四", ch: "4", lesson: "補充", ex: "____ 時 に 終わります。", ex_ch: "[四] 點結束。" },
+            { jp: "ご", kanji: "五", ch: "5", lesson: "補充", ex: "____ 日 かかりました。", ex_ch: "花了 [五] 天。" },
+            { jp: "ろく", kanji: "六", ch: "6", lesson: "補充", ex: "____ 時に 起きます。", ex_ch: "[六] 點起床。" },
+            { jp: "なな", kanji: "七", ch: "7", lesson: "補充", ex: "____ 月は 暑いです。", ex_ch: "[七] 月很熱。" },
+            { jp: "はち", kanji: "八", ch: "8", lesson: "補充", ex: "____ 番線 から 出発します。", ex_ch: "從 [八] 號月台出發。" },
+            { jp: "きゅう", kanji: "九", ch: "9", lesson: "補充", ex: "____ 時に 学校へ 行きます。", ex_ch: "[九] 點去學校。" },
+            { jp: "じゅう", kanji: "十", ch: "10", lesson: "補充", ex: "____ 分 休みましょう。", ex_ch: "休息 [十] 分鐘吧。" },
+
+            // 台灣地名
+            { jp: "きーるん", kanji: "基隆", ch: "基隆", lesson: "補充", ex: "____ は 雨が 多いです。", ex_ch: "[基隆] 常常下雨。" },
+            { jp: "しんぺい", kanji: "新北", ch: "新北", lesson: "補充", ex: "____ に 住んでいます。", ex_ch: "住在 [新北] 。" },
+            { jp: "たいぺい", kanji: "台北", ch: "台北", lesson: "補充", ex: "____ の 夜市へ 行きます。", ex_ch: "去 [台北] 的夜市。" },
+            { jp: "とうえん", kanji: "桃園", ch: "桃園", lesson: "補充", ex: "____ 空港から 出発します。", ex_ch: "從 [桃園] 機場出發。" },
+            { jp: "しんちく", kanji: "新竹", ch: "新竹", lesson: "補充", ex: "____ は 風が 強いです。", ex_ch: "[新竹] 的風很大。" },
+            { jp: "びょうりつ", kanji: "苗栗", ch: "苗栗", lesson: "補充", ex: "週末は ____ へ 行きます。", ex_ch: "週末去 [苗栗] 。" },
+            { jp: "たいちゅう", kanji: "台中", ch: "台中", lesson: "補充", ex: "____ の 天気は いいです。", ex_ch: "[台中] 的天氣很好。" },
+            { jp: "しょうか", kanji: "彰化", ch: "彰化", lesson: "補充", ex: "____ で 友達に 会います。", ex_ch: "在 [彰化] 見朋友。" },
+            { jp: "なんとう", kanji: "南投", ch: "南投", lesson: "補充", ex: "____ の 山は きれいです。", ex_ch: "[南投] 的山很漂亮。" },
+            { jp: "うんりん", kanji: "雲林", ch: "雲林", lesson: "補充", ex: "____ の お茶を 買います。", ex_ch: "買 [雲林] 的茶。" },
+            { jp: "かぎ", kanji: "嘉義", ch: "嘉義", lesson: "補充", ex: "____ の 鶏肉飯を 食べます。", ex_ch: "吃 [嘉義] 的火雞肉飯。" },
+            { jp: "たいなん", kanji: "台南", ch: "台南", lesson: "補充", ex: "____ の 食べ物は 甘いです。", ex_ch: "[台南] 的食物偏甜。" },
+            { jp: "たかお", kanji: "高雄", ch: "高雄", lesson: "補充", ex: "____ は とても 暑いです。", ex_ch: "[高雄] 非常熱。" },
+            { jp: "へいとう", kanji: "屏東", ch: "屏東", lesson: "補充", ex: "____ の 海へ 行きたいです。", ex_ch: "想去 [屏東] 的海邊。" },
+            { jp: "ぎらん", kanji: "宜蘭", ch: "宜蘭", lesson: "補充", ex: "____ で 温泉に 入ります。", ex_ch: "在 [宜蘭] 泡溫泉。" },
+            { jp: "かれん", kanji: "花蓮", ch: "花蓮", lesson: "補充", ex: "____ の 景色は 素晴らしいです。", ex_ch: "[花蓮] 的景色非常棒。" },
+            { jp: "たいとう", kanji: "台東", ch: "台東", lesson: "補充", ex: "____ まで 電車で 行きます。", ex_ch: "搭電車去 [台東] 。" },
+            { jp: "ほうこ", kanji: "澎湖", ch: "澎湖", lesson: "補充", ex: "夏休みに ____ へ 行きました。", ex_ch: "暑假去了 [澎湖] 。" },
+            { jp: "きんもん", kanji: "金門", ch: "金門", lesson: "補充", ex: "____ の お酒は 有名です。", ex_ch: "[金門] 的酒很有名。" },
+            { jp: "ばそ", kanji: "馬祖", ch: "馬祖", lesson: "補充", ex: "____ の 島を 旅行します。", ex_ch: "在 [馬祖] 的島嶼旅行。" },
+
+            // 使用者手動補充的單字
             { jp: "せいかだいがく", kanji: "清華大学", ch: "清華大學", lesson: "補充", ex: "____ は 新竹に あります。", ex_ch: "[清華大學] 在新竹。" },
             { jp: "ようめいこうつうだいがく", kanji: "陽明交通大学", ch: "陽明交通大學", lesson: "補充", ex: "わたしは ____ の 光電学科の 学生です。", ex_ch: "我是 [陽明交通大學] 光電系的學生。" },
             { jp: "たいわんしはんだいがく", kanji: "台湾師範大学", ch: "台灣師範大學", lesson: "補充", ex: "____ で 日本語を 勉強します。", ex_ch: "在 [台師大] 學日文。" },
@@ -440,7 +512,6 @@
             { jp: "とんで", kanji: "飛んで", ch: "飛", lesson: "補充", ex: "空を ____ います。", ex_ch: "在天空 [飛] 。" },
             { jp: "あるいて", kanji: "歩いて", ch: "走路", lesson: "補充", ex: "駅まで ____ 行きます。", ex_ch: "[走路] 去車站。" },
             { jp: "くるまでいきます", kanji: "車で行きます", ch: "開車去", lesson: "補充", ex: "明日は ____ 。", ex_ch: "明天 [開車去] 。" },
-            { jp: "しんちく", kanji: "新竹", ch: "新竹", lesson: "補充", ex: "わたしは ____ に 住んでいます。", ex_ch: "我住在 [新竹] 。" },
             { jp: "タイ", kanji: "", ch: "泰國", lesson: "補充", ex: "____ へ 旅行に行きます。", ex_ch: "去 [泰國] 旅行。" },
             { jp: "おみやげ", kanji: "お土産", ch: "禮物", lesson: "補充", ex: "台湾の ____ を 買います。", ex_ch: "買台灣的 [伴手禮] 。" },
             { jp: "どういたしまして", kanji: "", ch: "不客氣", lesson: "補充", ex: "A: ありがとう。 B: ____ 。", ex_ch: "A: 謝謝。 B: [不客氣] 。" },
@@ -838,11 +909,11 @@
         }
 
         function resetAllToDefault() {
-            if(confirm("確定要載入最新的 250+ 挖空題庫嗎？")) {
+            if(confirm("確定要載入最新的 320+ 終極挖空題庫嗎？")) {
                 localStorage.removeItem('myCustomVocab'); 
                 initData(); 
                 renderSummary();
-                alert("已成功更新至最新完整題庫！");
+                alert("已成功更新至最新終極題庫！");
             }
         }
 
